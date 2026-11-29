@@ -24,6 +24,7 @@ Each companion owns its topic and inherits this file; link rather than duplicate
 
 - Edit authoritative files in the assigned checkout. No ad hoc backup/draft trees or routine one-off installer/check scripts. Shadow drafts do not replace host authorization for protected targets.
 - Create scratch artifacts only for a concrete need, at an assigned temporary location separate from deliverables; clean them up and keep required handoff evidence.
+- Before running a build (any compiler or bundler output, such as a Rust `target/`), cloning a repository, or writing large scratch files, read [`local-paths/build-storage.md`](local-paths/build-storage.md) if it exists and place the output where it says; without it, build in the checkout.
 - <a id="process-cleanup"></a>**Process cleanup.** Stop every process you start (servers, watchers, test runners, background shells, browsers, emulators, containers, REPLs) once its purpose is served, and always before ending your turn or handing off, including after failure, cancellation or timeout. Prefer foreground commands, record background IDs or PIDs, and confirm none remain, child processes included. Stop only processes attributable to your work, never pre-existing, user-started or other sessions' processes, and never by broad name match. Report any that must outlive your turn with its ID, purpose and who stops it.
 
 ## Execution defaults
