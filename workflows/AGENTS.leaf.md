@@ -14,6 +14,8 @@ Entrance for every dispatched agent. With [AGENTS.md](../AGENTS.md), your brief,
 - Before execution, make sure every owner the brief's instruction manifest names is loaded (complete unchanged text already in context counts), plus your profile. Load an owner the work newly triggers before the affected action. If required instructions are missing, stop the affected work and report it.
 - Record one compact loading checkpoint in your result: loading basis, exceptions, extra reads and gaps. No acknowledgement is needed unless blocked.
 - When root reuses you, read only new or changed sections.
+- After compaction or resume, reread this entrance, your profile and the manifest owners before further work; if your goal, acceptance checks or owned writes are no longer stated in full, stop the affected work and ask root.
+- For a long wide goal, keep a compact state note (task ID, goal, acceptance checks, owned writes, manifest, progress) in the assigned record, else a task-ID-named file in the host's scratch location; update it at milestones and delete it at return.
 
 ## Execution and return
 
