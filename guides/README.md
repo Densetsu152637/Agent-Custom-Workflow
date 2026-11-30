@@ -10,6 +10,7 @@
 - [Usage accounting](usage-accounting.md): requested/substantial-task metrics, aggregation, and numeric budgets.
 - [Git usage](git-usage.md): local preflight, branches and commits; [worktrees](git-worktrees.md): isolation, integration and cleanup; [publication](git-publication.md): starting-main authority, root pushes, PRs and merges.
 - [GitHub Actions](github-actions.md): workflow authoring, actionlint/pre-commit and hosted controls; [act rehearsal](github-actions-local.md) when supported local execution applies.
+- [Build output](build-output.md): where compiler and bundler output goes before a build.
 - [Container usage](container-usage.md): Compose-first discovery and service lifecycle.
 - [Environment configuration](environment-configuration.md): environment files, variables, and secrets.
 - [Validation](validation.md): shared check evidence; Compose readiness and sequence are in [container usage](container-usage.md).

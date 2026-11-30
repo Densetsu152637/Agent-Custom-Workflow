@@ -41,6 +41,7 @@ Guides:
 
 - Code changes: [coding standards](../guides/coding-standards.md); structure and design patterns: [pattern guides](../guides/patterns/README.md).
 - Edits and commits: [Git usage](../guides/git-usage.md). In an assigned worktree: its [worker boundary](../guides/git-worktrees.md#worker-boundary) and [handoff gate](../guides/git-worktrees.md#handoff-gate-and-recovery) only.
+- Builds that write compiler or bundler output: [build output](../guides/build-output.md).
 - Pushing: only when assigned, or under [starting-on-main authorization](../guides/git-publication.md#starting-on-main-authorization).
 - GitHub Actions: [authoring](../guides/github-actions.md); [act rehearsal](../guides/github-actions-local.md) when assigned.
 - Application containers or Compose services: [container usage](../guides/container-usage.md).

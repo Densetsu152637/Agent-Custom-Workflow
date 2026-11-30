@@ -53,3 +53,7 @@ When a gate applies but no critic can be dispatched ([delegation exceptions](roo
 ## Learning
 
 At close, compare accepted findings with the [failure catalog index](../learning/failure-catalog.md#index). A finding matching an existing entry adds evidence to it; a recurring or costly avoidable pattern becomes a candidate lesson under [maintaining lessons](../learning/README.md#maintaining-lessons). One-off or preference findings are not recorded.
+
+## Completion celebration
+
+Only the root celebrates, once, a substantial verified completion (features, substantial refactors, difficult fixes, migrations) when a supported host tool and user preferences allow it. Never for routine lookups, small edits, subtasks, or partial/unverified work. Use the host's celebration control from [host adapters](../guides/host-adapters.md); tool absence/failure does not block reporting.

@@ -35,10 +35,7 @@ For any non-trivial task, before dispatching or editing, define a short set of b
 - Apply [commit before ending work](../guides/git-usage.md#commit-before-ending-work) to root-owned changes and verify leaf commit evidence before closing. Close only after required integration, [process cleanup](../AGENTS.md#process-cleanup) of root's and every leaf's task-started processes, [validation](../guides/validation.md#shared-validation-rules), [reviews](root-review.md#gates), [worktree reconciliation](../guides/git-worktrees.md#safe-cleanup), and the [root session-end push](../guides/git-publication.md#root-session-end-push). Root pushes all commits on the working branch to that branch on `origin` under the linked rule, or reports its concrete blocker. A factual answer needs no Git cleanup.
 - Report resulting behavior, goal status, relevant evidence, and material blockers. For implementations/refactors, apply [documentation alignment](../guides/coding-standards.md#documentation-alignment), including its scoped research-paper rules.
 
-## Completion celebration
+## Close-out reporting
 
-Only the root celebrates, once, a substantial verified completion (features, substantial refactors, difficult fixes, migrations) when a supported host tool and user preferences allow it. Never for routine lookups, small edits, subtasks, or partial/unverified work. Use the host's celebration control from [host adapters](../guides/host-adapters.md); tool absence/failure does not block reporting.
-
-## Root timing and token report
-
-For substantial tasks or an explicit accounting request, report readily available measured elapsed time/token/subagent usage with scope. Routine responses need no metrics footer. Load [accounting](../guides/usage-accounting.md) when collecting/aggregating metrics or enforcing a numeric budget.
+- For a substantial verified completion, a [completion celebration](root-review.md#completion-celebration) may apply; load it before the final report.
+- For substantial tasks or an explicit accounting request, report measured usage under [root timing and token report](../guides/usage-accounting.md#root-timing-and-token-report).

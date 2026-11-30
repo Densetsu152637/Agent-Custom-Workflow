@@ -14,6 +14,7 @@ Each companion owns its topic and inherits this file; link rather than duplicate
 
 ## Context and discovery
 
+- Load up front only what your role entrance and brief require. When work needs a task this workflow covers (for example builds, Git, research, debugging, security or containers), open your role's index (root's [owner index](workflows/AGENTS.root.md#owner-index), a leaf's [leaf index](workflows/AGENTS.leaf.md#leaf-index)) and load the matching owner section before acting.
 - Decide applicability from your role's index labels before opening owner bodies, then load only triggered owners and the named sections; an anchored reference requires only its section. Never sample untriggered owners or search their bodies to confirm non-applicability; for genuinely ambiguous applicability, read only the narrow excerpt needed.
 - Apply domain triggers to the reasoning requested, including plans and reviews. Read-only scope or missing data limits actions and conclusions, not triggered reads; loading an owner grants no execution authority.
 - Complete authoritative text already in context counts as loaded; reuse it while unchanged. Reread changed sections, and sources held only as a summary after compaction or handoff.
@@ -24,8 +25,6 @@ Each companion owns its topic and inherits this file; link rather than duplicate
 
 - Edit authoritative files in the assigned checkout. No ad hoc backup/draft trees or routine one-off installer/check scripts. Shadow drafts do not replace host authorization for protected targets.
 - Create scratch artifacts only for a concrete need, at an assigned temporary location separate from deliverables; clean them up and keep required handoff evidence.
-- <a id="build-output"></a>**Build output.** Keep build output (any compiler or bundler output, such as a Rust `target/`) inside the worktree being built, or the main checkout when there is no worktree, in a directory its `.gitignore` covers (for example Cargo's default `target/`); check with `git check-ignore` and, if it is not ignored yet, add the rule to `.gitignore` in the task's change. Never redirect it outside that checkout (no `--target-dir` or `CARGO_TARGET_DIR` pointing elsewhere, never the system temporary directory). Each worktree keeps its own build directory, so concurrent builds never share one and retiring the worktree removes it.
-- Before cloning a repository or writing large scratch files, read [`local-paths/scratch-storage.md`](local-paths/scratch-storage.md) if it exists and place the output where it says; without it, use the assigned temporary location.
 - <a id="process-cleanup"></a>**Process cleanup.** Stop every process you start (servers, watchers, test runners, background shells, browsers, emulators, containers, REPLs) once its purpose is served, and always before ending your turn or handing off, including after failure, cancellation or timeout. Prefer foreground commands, record background IDs or PIDs, and confirm none remain, child processes included. Stop only processes attributable to your work, never pre-existing, user-started or other sessions' processes, and never by broad name match. Report any that must outlive your turn with its ID, purpose and who stops it.
 
 ## Execution defaults
