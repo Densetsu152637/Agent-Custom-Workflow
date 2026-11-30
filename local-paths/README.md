@@ -14,7 +14,7 @@ Per-user, machine-specific paths the workflow resolves. Everything in this folde
 | --- | --- | --- | --- |
 | `worktrees.md` | [Worktrees](../guides/git-worktrees.md#parallel-work-and-worktrees), when creating a worktree | `<repository-name>` (basename of the repository's top-level directory), `<task-id>` | Task-ID-specific path outside every other checkout, or the host's managed-worktree path |
 | `plan.md` | [Agent pool](../workflows/root-dispatch.md#agent-pool), when setting the session cap | none | Telemetry-discovered plan, else cap 1 |
-| `build-storage.md` | [Temporary artifacts](../AGENTS.md#editing-temporary-artifacts-and-processes), before any build, clone or large scratch write | `<repository-name>` | Build in the checkout |
+| `scratch-storage.md` | [Temporary artifacts](../AGENTS.md#editing-temporary-artifacts-and-processes), before any clone or large scratch write (never build output, which stays in the checkout under [build output](../AGENTS.md#build-output)) | `<repository-name>` | The assigned temporary location |
 
 Configured paths still follow the owner's other rules; for worktrees, the path must stay task-ID-specific and outside every other checkout. In the Claude Code desktop app, keep Settings → Claude Code → worktree location matching `worktrees.md`; agents report a mismatch rather than picking one.
 
