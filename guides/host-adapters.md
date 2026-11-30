@@ -10,8 +10,7 @@ Loading:
 - For use in every project, `~/.claude/CLAUDE.md` imports this repository's `CLAUDE.md` by absolute path, escaping spaces (`@D:/Git\ Repositories/Agent-Custom-Workflow/CLAUDE.md`).
 - That personal file may declare the root personality with a line such as `Personality: luxion.md`; see [personality selection](../personalities/README.md#selection).
 - Subagents load `CLAUDE.md`, so they receive [AGENTS.md](../AGENTS.md), which routes them to the [leaf entrance](../workflows/AGENTS.leaf.md); only the top-level conversation agent is root, and no agent but root loads a personality. Built-in `Explore` and `Plan` agents skip `CLAUDE.md`; use them only for routing discovery that needs no manifest.
-
-- Checkpoints: write the root [checkpoint](../workflows/root-recovery.md#context-recovery) to the session scratchpad from the system prompt's environment. Where the Hit-The-Ground-Running SessionStart hook is installed, it re-injects the user instructions and root workflow on `compact`, `resume` and `fork`; `CLAUDE.md` memory reloads for subagents too.
+- Checkpoints: write the root [checkpoint](../workflows/root-recovery.md#context-recovery), and a leaf's long-goal state note when it has no assigned record, to the session scratchpad from the system prompt's environment. Where the Hit-The-Ground-Running SessionStart hook is installed, it re-injects the user instructions and root workflow on `compact`, `resume` and `fork`; `CLAUDE.md` memory reloads for subagents too.
 
 Workflow term mapping:
 
