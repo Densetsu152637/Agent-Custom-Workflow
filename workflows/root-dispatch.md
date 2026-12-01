@@ -76,12 +76,12 @@ Plan-based subagent cap and staging. Telemetry and control names: [host adapters
 | Team, Enterprise, API or not applicable | Per `plan.md` (a tier above or `Subagent cap: N`), else 1 |
 | No plan known                           | 1                                                         |
 
-- Usage scaling: the table (or `plan.md`) gives the base cap; the working cap scales with plan usage `u`, the highest percent used across the plan's usage windows that bind the models being dispatched. Peak = 2 × base. For `u` ≤ 50 the working cap is the peak; above 50 it is peak × (100 − `u`) / 50, rounded down. Example with peak 8: 8 at 50%, 4 at 75%, 2 at 87.5%, 1 at 90%. A working cap of 0 means the usage gate is closed (see usage limits below). If usage telemetry is unavailable, use the base cap unscaled. A user's explicit cap in chat is used as given, not scaled.
+- Usage scaling: the table (or `plan.md`) gives the base cap; the working cap scales with plan usage `u`, the highest percent used across the plan's usage windows that bind the models being dispatched. Peak = 2 × base. For `u` ≤ 50 the working cap is the peak; above 50 it is peak × (100 − `u`) / 50, rounded down, at least 1. Example with peak 8: 8 at 50%, 4 at 75%, 2 at 87.5%, 1 at 90% and above. Only the host usage gate (see usage limits below) takes spawns to 0. If usage telemetry is unavailable, use the base cap unscaled. A user's explicit cap in chat is used as given, not scaled.
 - Re-read usage before each spawn and apply the current working cap. A shrinking cap never stops running leaves; it only withholds new spawns until the running count is below it.
 - The cap counts every running leaf. Only root's [review-gate critic](root-review.md#agent-pool) is excluded.
 - Staging: root queues ready assignments and spawns while a slot is free. When a leaf finishes, is stopped or is exhausted, its slot frees and root starts the next queued assignment. At the cap, wait for a completion notification; do not poll.
 - Prefer reusing a finished leaf for related follow-ups over a cold start. An idle reusable leaf holds no slot; reuse takes one while it runs.
-- Usage limits: beyond the usage-scaled cap, root applies no usage gate of its own; a host mod enforces it by denying spawns. When a spawn is denied for usage or the working cap is 0, root tells the user once that the usage gate is closed, keeps the assignment queued, lets running leaves finish, and never works around the denial. Root resumes staging when spawns succeed again.
+- Usage limits: beyond the usage-scaled cap, root applies no usage gate of its own; a host mod enforces it by denying spawns. When a spawn is denied for usage, root tells the user once that the usage gate is closed, keeps the assignment queued, lets running leaves finish, and never works around the denial. Root resumes staging when spawns succeed again.
 
 ## Budgets and scheduling
 
