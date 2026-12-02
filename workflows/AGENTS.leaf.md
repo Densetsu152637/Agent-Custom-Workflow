@@ -8,6 +8,7 @@ Entrance for every dispatched agent. With [AGENTS.md](../AGENTS.md), your brief,
 - Confirm the brief against accessible inputs; report material gaps instead of guessing interfaces, paths, or decisions. Follow inherited restrictions; refer capability mismatches to root, which owns selection.
 - Work only in the assigned checkout, write paths, and external resources. Discovery may expand read-only; obtain revised ownership before out-of-scope writes. No unrelated fixes.
 - Never spawn subagents, whatever the goal's width; execute a wide goal yourself. Report decomposition, reassignment or widening needs to root.
+- Heavy hardware runs are covered by root's lock: never call the `hardware_lock` tool or message other sessions; on a heavy-command denial stop and report to root ([shared hardware tests](../guides/validation.md#shared-hardware-tests)).
 
 ## Loading
 
